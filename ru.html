@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESKO - Dostavka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+        }
+        
+        .nav-tabs span {
+            cursor: pointer;
+            color: #666;
+            padding-bottom: 5px;
+        }
+        
+        .nav-tabs span:first-child {
+            color: #333;
+            font-weight: 500;
+            border-bottom: 3px solid #ff6b35;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .address-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            padding: 8px 15px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .currency {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background: #f0f0f0;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .cart-btn {
+            background: #cc0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .login-btn {
+            background: white;
+            border: none;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 8px 15px;
+        }
+        
+        .categories-section {
+            background: white;
+            padding: 30px 20px;
+            margin: 20px;
+            border-radius: 10px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .category-item:hover {
+            background: #f0f0f0;
+            border-color: #ff6b35;
+        }
+        
+        .category-icon {
+            font-size: 32px;
+            width: 40px;
+            text-align: center;
+        }
+        
+        .category-name {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+        }
+        
+        .product-card-yellow {
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            color: #333;
+        }
+        
+        .product-card-purple {
+            background: linear-gradient(135deg, #e8d5f2 0%, #f0e8f5 100%);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+        
+        .add-btn {
+            width: 100%;
+            background: #f0f0f0;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s;
+        }
+        
+        .add-btn:hover {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .product-price {
+            color: #cc0000;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .product-name {
+            color: #333;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .product-size {
+            color: #999;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        footer {
+            background: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .footer-link {
+            font-weight: bold;
+            color: #cc0000;
+            margin-bottom: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .footer-contact {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer-time {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #999;
+            font-size: 12px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        
+        .select-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 200px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+        
+        select:hover {
+            border-color: #764ba2;
+            background-color: #f9f9f9;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 5px rgba(118, 75, 162, 0.5);
+        }
+        
+        .select-wrapper::after {
+            content: "▼";
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #667eea;
+            font-size: 12px;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            color: #555;
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+            min-height: 30px;
+        }
+         h1 {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        #results {
+            margin-top: 20px;
+        }
+        .result-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f9f9f9;
+            border-left: 4px solid #007bff;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="menu-icon">☰</div>
+            <div class="logo">🍔 ESKO</div>
+        </div>
+        <div class="container">
+            <input type="text" id="searchInput" placeholder="Qidirish...">
+        </div>
+        <div class="header-right">
+        <div style="width: 70px;" class="select-wrapper">
+            <select onchange="goToSite(this.value); this.selectedIndex=0;" style="height: 45px;" id="langSelect">
+                <option selected value="ru">Ru</option>
+                <option value="uz.html">Uz</option>
+            </select>
+        </div>
+        </div>
+    </div>
+    
+    <div class="categories-section">
+        <div class="categories-grid">
+            <div class="category-item">
+                <div class="category-icon">⚙️</div>
+                <div class="category-name">Фильтры</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🥘</div>
+                <div class="category-name">Лаваш</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🌮</div>
+                <div class="category-name">Донер</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍔</div>
+                <div class="category-name">Бургеры</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍱</div>
+                <div class="category-name">Блюда</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🌭</div>
+                <div class="category-name">Хот-Доги</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍢</div>
+                <div class="category-name">Сеты</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍗</div>
+                <div class="category-name">Куриный</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍟</div>
+                <div class="category-name">Снеки</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍕</div>
+                <div class="category-name">Пиццa</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🥗</div>
+                <div class="category-name">Салаты</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🍰</div>
+                <div class="category-name">Десерты</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🧂</div>
+                <div class="category-name">Соус</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">☕</div>
+                <div class="category-name">Горячие напитки</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🥤</div>
+                <div class="category-name">Соки</div>
+            </div>
+            <div class="category-item">
+                <div class="category-icon">🧊</div>
+                <div class="category-name">Холодные напитки</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Лаваш 🥙</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🌯</div>
+                <div class="product-price">37 000 UZS</div>
+                <div class="product-name">Лаваш говяжий</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: #f9f9f9;"></div>
+                <div class="product-price">35 000 UZS</div>
+                <div class="product-name">Лаваш куриный</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌯</div>
+                <div class="product-price">39 000 UZS</div>
+                <div class="product-name">Лаваш говяжий сыром</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: #f9f9f9;"></div>
+                <div class="product-price">34 000 UZS</div>
+                <div class="product-name">Лаваш куриный сыром</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌯</div>
+                <div class="product-price">38 000 UZS</div>
+                <div class="product-name">Лаваш острый говяжий</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: #f9f9f9;"></div>
+                <div class="product-price">37 000 UZS</div>
+                <div class="product-name">Лаваш куриный Острый</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Бургеры 🍔</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">24 000 UZS</div>
+                <div class="product-name">Чикен Гамбургер</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍔</div>
+                <div class="product-price">22 000 UZS</div>
+                <div class="product-name">Наггетс Бургер</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">28 000 UZS</div>
+                <div class="product-name">Гамбургер</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">40 000 UZS</div>
+                <div class="product-name">Гамбургер 2x</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">50 000 UZS</div>
+                <div class="product-name">Гамбургер 3x</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">31 000 UZS</div>
+                <div class="product-name">Чизбургер</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">42 000 UZS</div>
+                <div class="product-name">Чизбургер 2x</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍔</div>
+                <div class="product-price">53 000 UZS</div>
+                <div class="product-name">Чизбургер 3x</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Хот-Доги 🌭</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🌭</div>
+                <div class="product-price">17 000 UZS</div>
+                <div class="product-name">Лонгер</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌭</div>
+                <div class="product-price">7 000 UZS</div>
+                <div class="product-name">Хот-дог обычный</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌭</div>
+                <div class="product-price">18 000 UZS</div>
+                <div class="product-name">Хотдог Оригинал</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌭</div>
+                <div class="product-price">23 000 UZS</div>
+                <div class="product-name">Хот-Доги II</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Комбо Наборы 🎁</h2>
+        <div class="product-grid">
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">ФОЙДАЛИ СЕТ</div>
+                <div class="product-image" style="background: transparent;">🍔</div>
+                <div class="product-price">66 000 UZS</div>
+                <div class="product-name">Фойдали Сет</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">STLAR SETI</div>
+                <div class="product-image" style="background: transparent;">🌮</div>
+                <div class="product-price">138 000 UZS</div>
+                <div class="product-name">Достлар Сети</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">AVIY SET</div>
+                <div class="product-image" style="background: transparent;">🌮</div>
+                <div class="product-price">172 000 UZS</div>
+                <div class="product-name">Семейный набор</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">DUET LAZATI</div>
+                <div class="product-image" style="background: transparent;">🍔</div>
+                <div class="product-price">104 000 UZS</div>
+                <div class="product-name">Дует Лаззати</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">BAJON KOMBO</div>
+                <div class="product-image" style="background: transparent;">🌭</div>
+                <div class="product-price">26 000 UZS</div>
+                <div class="product-name">Болажон комбо</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">ERKATOY KOMBO</div>
+                <div class="product-image" style="background: transparent;">🍔</div>
+                <div class="product-price">30 000 UZS</div>
+                <div class="product-name">Еркатой комбо</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">DOFAT SET</div>
+                <div class="product-image" style="background: transparent;">🌮</div>
+                <div class="product-price">180 000 UZS</div>
+                <div class="product-name">Зиёфат Сет</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">VASHLI SET</div>
+                <div class="product-image" style="background: transparent;">🌭</div>
+                <div class="product-price">50 000 UZS</div>
+                <div class="product-name">Лавашли Сет</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">NARLI SET</div>
+                <div class="product-image" style="background: transparent;">🌮</div>
+                <div class="product-price">50 000 UZS</div>
+                <div class="product-name">Донарли Сет</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">MBURGERLI SET</div>
+                <div class="product-image" style="background: transparent;">🍔</div>
+                <div class="product-price">43 000 UZS</div>
+                <div class="product-name">Гамбургерли Сет</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 14px; margin-bottom: 10px;">IZBURGERLI SET</div>
+                <div class="product-image" style="background: transparent;">🍔</div>
+                <div class="product-price">46 000 UZS</div>
+                <div class="product-name">Чизбургерли Сет</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Куриный 🍗</h2>
+        <div class="product-grid">
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">21 000 UZS</div>
+                <div class="product-name">Наггетс 8</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">22 000 UZS</div>
+                <div class="product-name">Байтсы Б</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">13 000 UZS</div>
+                <div class="product-name">Наггетс 4</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">19 000 UZS</div>
+                <div class="product-name">Стрипс 3шт</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">18 000 UZS</div>
+                <div class="product-name">Байтсы М</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">29 000 UZS</div>
+                <div class="product-name">Стрипс 5 шт</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-purple">
+                <div class="product-image" style="background: transparent;">🍗</div>
+                <div class="product-price">26 000 UZS</div>
+                <div class="product-name">Наггетс 12</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Снеки 🍟</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🍟</div>
+                <div class="product-price">23 000 UZS</div>
+                <div class="product-name">Картошка по Деревенской</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍟</div>
+                <div class="product-price">23 000 UZS</div>
+                <div class="product-name">Картофель Фри</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍟</div>
+                <div class="product-price">23 000 UZS</div>
+                <div class="product-name">Картошка Смайлик</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Пиццa 🍕</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">30 000 UZS</div>
+                <div class="product-name">Гавайская</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">32 000 UZS</div>
+                <div class="product-name">4 Сезон</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">27 000 UZS</div>
+                <div class="product-name">Пепперони Роллы</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">27 000 UZS</div>
+                <div class="product-name">Маргарита</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">30 000 UZS</div>
+                <div class="product-name">Куриный Барбекю с Грибами</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">30 000 UZS</div>
+                <div class="product-name">Грибная</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">32 000 UZS</div>
+                <div class="product-name">Бонстейк с Грибами</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">34 000 UZS</div>
+                <div class="product-name">Казы</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">32 000 UZS</div>
+                <div class="product-name">Пепперони Микс</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">25 000 UZS</div>
+                <div class="product-name">Моцарелла</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">68 000 UZS</div>
+                <div class="product-name">Шоурма</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">72 000 UZS</div>
+                <div class="product-name">Шашлык</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">72 000 UZS</div>
+                <div class="product-name">Барбекю Микс</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍕</div>
+                <div class="product-price">70 000 UZS</div>
+                <div class="product-name">Пепперони</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Салаты 🥗</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🥗</div>
+                <div class="product-price">23 000 UZS</div>
+                <div class="product-name">Салат Цезарь</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥗</div>
+                <div class="product-price">10 000 UZS</div>
+                <div class="product-name">Салат Витаминка</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Десерты 🍰</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🍩</div>
+                <div class="product-price">19 000 UZS</div>
+                <div class="product-name">Донат Клубника</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍩</div>
+                <div class="product-price">19 000 UZS</div>
+                <div class="product-name">Донат Ореховый</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 12px; margin-bottom: 10px;">МАФФИН</div>
+                <div class="product-image" style="background: transparent;">🧁</div>
+                <div class="product-price">22 000 UZS</div>
+                <div class="product-name">Маффин Кармель</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 12px; margin-bottom: 10px;">МАФФИН</div>
+                <div class="product-image" style="background: transparent;">🧁</div>
+                <div class="product-price">22 000 UZS</div>
+                <div class="product-name">Маффин Шоколада</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍰</div>
+                <div class="product-price">26 000 UZS</div>
+                <div class="product-name">Чизкейк фисташка и малина</div>
+                <div class="product-size">110 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍰</div>
+                <div class="product-price">26 000 UZS</div>
+                <div class="product-name">Чизкейк Нью-Йорк</div>
+                <div class="product-size">100 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍰</div>
+                <div class="product-price">26 000 UZS</div>
+                <div class="product-name">Чизкейк вишня и шоколад</div>
+                <div class="product-size">110 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍰</div>
+                <div class="product-price">26 000 UZS</div>
+                <div class="product-name">Шоколадный чизкейк</div>
+                <div class="product-size">100 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍪</div>
+                <div class="product-price">17 000 UZS</div>
+                <div class="product-name">Синнабон</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Соус 🧂</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🥄</div>
+                <div class="product-price">4 000 UZS</div>
+                <div class="product-name">Кетчуп</div>
+                <div class="product-size">25 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥄</div>
+                <div class="product-price">4 000 UZS</div>
+                <div class="product-name">Сырный соус</div>
+                <div class="product-size">25 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥄</div>
+                <div class="product-price">4 000 UZS</div>
+                <div class="product-name">Чесночный Соус</div>
+                <div class="product-size">25 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🎫</div>
+                <div class="product-price">3 000 UZS</div>
+                <div class="product-name">Чили</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: #f9f9f9;"></div>
+                <div class="product-price">1 000 UZS</div>
+                <div class="product-name">Соус шаурма</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background: #f9f9f9;"></div>
+                <div class="product-price">3 000 UZS</div>
+                <div class="product-name">Халапеню шт</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Горячие напитки ☕</h2>
+        <div class="product-grid">
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 12px; margin-bottom: 10px;">КОФЕ 3/1<br>КОФЕ ЧЁРНЫЙ</div>
+                <div class="product-image" style="background: transparent;">☕</div>
+                <div class="product-price">7 000 UZS</div>
+                <div class="product-name">Кофе</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 12px; margin-bottom: 10px;">ЧАЙ ЧЁРНЫЙ 0.3 Л</div>
+                <div class="product-image" style="background: transparent;">🫖</div>
+                <div class="product-price">5 000 UZS</div>
+                <div class="product-name">Чай Черный</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 12px; margin-bottom: 10px;">ЧАЙ ЗЕЛЁНЫЙ 0.3 Л</div>
+                <div class="product-image" style="background: transparent;">🫖</div>
+                <div class="product-price">5 000 UZS</div>
+                <div class="product-name">Чай Зеленый</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card product-card-yellow">
+                <div style="color: white; font-weight: bold; font-size: 12px; margin-bottom: 10px;">СТАКАН SABOI</div>
+                <div class="product-image" style="background: transparent;">🥤</div>
+                <div class="product-price">0 UZS</div>
+                <div class="product-name">Стакан Saboi</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Соки 🥤</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">20 000 UZS</div>
+                <div class="product-name">Сок</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🧃</div>
+                <div class="product-price">7 000 UZS</div>
+                <div class="product-name">Сок Детский</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-section">
+        <h2>Холодные напитки 🧊</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">6 000 UZS</div>
+                <div class="product-name">Кола разлив</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">6 000 UZS</div>
+                <div class="product-name">Фанта на разлив</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">6 000 UZS</div>
+                <div class="product-name">Спрайт разлив</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍹</div>
+                <div class="product-price">18 000 UZS</div>
+                <div class="product-name">Клубничный Мохито</div>
+                <div class="product-size">500 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍹</div>
+                <div class="product-price">18 000 UZS</div>
+                <div class="product-name">Классический мохито</div>
+                <div class="product-size">500 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍹</div>
+                <div class="product-price">18 000 UZS</div>
+                <div class="product-name">Гранатовый рефреш</div>
+                <div class="product-size">500 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">11 000 UZS</div>
+                <div class="product-name">Кола баночная 0.45 Л</div>
+                <div class="product-size">450 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">8 000 UZS</div>
+                <div class="product-name">Кола в банке 0.25 Л</div>
+                <div class="product-size">250 г</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍵</div>
+                <div class="product-price">10 000 UZS</div>
+                <div class="product-name">Fuse Tea 0.5 L</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">19 000 UZS</div>
+                <div class="product-name">Кола ПЕТ</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥤</div>
+                <div class="product-price">19 000 UZS</div>
+                <div class="product-name">Фанта ПЕТ</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍵</div>
+                <div class="product-price">11 000 UZS</div>
+                <div class="product-name">Fuse Tea 0.45л</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+            <div class="product-card">
+                <div class="product-image">💧</div>
+                <div class="product-price">7 000 UZS</div>
+                <div class="product-name">Минералка</div>
+                <button class="add-btn">+ Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-logo">🍔 ESKO</div>
+                </div>
+                <div>
+                    <div class="footer-link">Вакансии</div>
+                    <div class="footer-link">Акции</div>
+                </div>
+                <div>
+                    <div class="footer-link">Филиалы</div>
+                    <div class="footer-link">О нас</div>
+                </div>
+                <div>
+                    <div class="footer-contact">+998 71 501 00 01</div>
+                    <div class="footer-time">Каждый день с 06:30 до 05:00</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-text">© 2025 . Все права защищены.</div>
+                <div class="footer-text">@Tesko_uz_bot</div>
+                <div class="footer-text">Powered by Delever</div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+<script>
+    // Qidiruv funksiyasi
+const searchInput = document.getElementById('searchInput');
+
+// Barcha produktlarni olish
+function getAllProducts() {
+    const products = [];
+    
+    document.querySelectorAll('.product-card').forEach(card => {
+        const name = card.querySelector('.product-name')?.textContent || '';
+        const price = card.querySelector('.product-price')?.textContent || '';
+        const category = card.closest('.categories-section')?.querySelector('h2')?.textContent || '';
+        
+        products.push({
+            name: name.trim(),
+            price: price.trim(),
+            category: category.trim(),
+            element: card
+        });
+    });
+    
+    return products;
+}
+
+// Qidiruv amalga oshirish
+function performSearch(query) {
+    if (!query.trim()) {
+        // Agar qidiruv bo'sh bo'lsa, barcha produktlarni ko'rsatish
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.display = 'block';
+        });
+        return;
+    }
+    
+    const lowerQuery = query.toLowerCase();
+    const products = getAllProducts();
+    
+    products.forEach(product => {
+        const nameMatch = product.name.toLowerCase().includes(lowerQuery);
+        const priceMatch = product.price.toLowerCase().includes(lowerQuery);
+        const categoryMatch = product.category.toLowerCase().includes(lowerQuery);
+        
+        if (nameMatch || priceMatch || categoryMatch) {
+            product.element.style.display = 'block';
+        } else {
+            product.element.style.display = 'none';
+        }
+    });
+}
+
+// Enter tugmasiga bosganida qidiruv
+searchInput.addEventListener('keyup', (event) => {
+    const query = event.target.value;
+    performSearch(query);
+});
+
+// Real vaqtda qidiruv (input o'zgarishi bilan)
+searchInput.addEventListener('input', (event) => {
+    const query = event.target.value;
+    performSearch(query);
+});
+function goToSite(url) {
+            if (url) {
+                window.location.href = url;
+            }
+        }
+</script>
